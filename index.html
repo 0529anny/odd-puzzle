@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>ODD PUZZLE, Pieces of 2027</title>
+<meta name="claude:search" content="ODD PUZZLE은 사진으로 나만의 아크릴 직소 퍼즐 달력을 만드는 모바일 웹 서비스입니다. 월과 다섯 가지 소재 테마를 고르면 투명 아크릴 퍼즐 달력이 바로 만들어지고, 한 달을 미리 꾸미거나 매일 오늘의 조각에 사진과 기록을 더해 배경화면으로 저장합니다. Custom acrylic jigsaw photo calendar and wallpaper maker, Y2K glass look.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="하루에 한 조각, 내가 사랑하는 순간들을 모아보세요. 사진으로 만드는 2027 퍼즐 달력.">
+<meta name="theme-color" content="#f3f7f9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ODD PUZZLE">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:title" content="ODD PUZZLE, Pieces of 2027">
+<meta property="og:description" content="좋아하는 것들로 채워가는 나의 한 달.">
+<meta property="og:image" content="icons/og.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="preload" as="image" href="assets/ui/hero.webp">
+</head>
+<body>
+<div id="app">
+  <div id="light" aria-hidden="true"></div>
+
+  <section class="screen" id="s-home" hidden>
+    <div class="fold">
+    <header class="top"><span class="logo">O:R</span><span class="when">ODD PUZZLE</span></header>
+    <div class="hero" aria-hidden="true"><div class="slab">
+      <img class="board" src="assets/ui/hero.webp" alt="" width="1080" height="1374"><img class="glint" src="assets/ui/hero-glint.webp" alt="">
+      <i class="fl f1"><img src="assets/ui/hp1.webp" alt=""></i><i class="fl f2"><img src="assets/ui/hp2.webp" alt=""></i><i class="fl f3"><img src="assets/ui/hp3.webp" alt=""></i>
+    </div></div>
+    <div class="pitch">
+      <h1>좋아하는 것들로 채워가는<br>나의 한 달.</h1>
+      <p>하루에 한 조각,<br>내가 사랑하는 순간들을 모아보세요.</p>
+      <button class="cta" id="start">나만의 퍼즐 달력 만들기</button>
+      <button class="txt wide" id="sample">샘플 먼저 만져보기</button>
+    </div>
+    </div>
+    <section class="shelf"><h2>다섯 가지 컬렉션</h2><div class="rail" id="shelf" tabindex="0" aria-label="테마 컬렉션"></div></section>
+    <section class="close"><img src="assets/ui/solo.webp" alt="투명한 아크릴 퍼즐 조각" loading="lazy" width="900" height="1035"><h2>오늘의 조각을 꺼내<br>오늘을 담아요</h2><p>사진 한 장, 문구 한 줄이면 그날의 조각이 완성돼요. 사진이 없는 날엔 자동으로 꾸밀 수 있어요.</p></section>
+    <section class="wall"><img src="assets/ui/wall.webp" alt="퍼즐 달력 잠금화면" loading="lazy" width="560" height="1213"><div><h2>미리 완성해<br>배경화면으로</h2><p>한 달을 먼저 꾸며 저장하고, 기록이 쌓이면 다시 저장하세요.</p></div></section>
+    <footer class="foot"><p>사진과 기록은 이 휴대폰 안에만 저장되고 어디에도 전송되지 않아요.</p><p><b>ODD PUZZLE</b>, Pieces of 2027<br>by ODD RECIPE</p></footer>
+  </section>
+
+  <section class="screen" id="s-month" hidden>
+    <header class="top"><button class="logo" data-go="home" aria-label="처음으로">O:R</button><span class="seg" id="yearpick"></span></header>
+    <h2 class="ask">어느 달을 만들까요?</h2>
+    <div class="fit" id="monthfit"></div>
+    <div class="dock"><button class="cta" id="month-next"></button></div>
+  </section>
+
+  <section class="screen" id="s-theme" hidden>
+    <header class="top"><button class="logo" data-go="home" aria-label="처음으로">O:R</button><button class="when" data-go="month" data-when></button></header>
+    <h2 class="ask">어떤 소재로 채울까요?</h2>
+    <div class="rail big" id="themes" tabindex="0" aria-label="테마 고르기"></div>
+    <div class="themecap" aria-live="polite"><b id="tname"></b><span id="tko"></span><div id="tdots"></div></div>
+    <div class="dock"><button class="cta" id="theme-next">이 테마로 달력 만들기</button></div>
+  </section>
+
+  <section class="screen" id="s-calendar" hidden>
+    <header class="top"><button class="logo" data-go="home" aria-label="처음으로">O:R</button><nav class="nav" aria-label="달 이동"><button id="prev" aria-label="이전 달"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.500L7 10l5.500 5.500"/></svg></button><button class="when" id="menu" aria-haspopup="dialog" data-when></button><button id="next" aria-label="다음 달"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.500 4.500L13 10l-5.500 5.500"/></svg></button></nav></header>
+    <div class="fit" id="boardfit"><div id="board"><canvas id="bc" aria-hidden="true"></canvas><canvas id="bg2" aria-hidden="true"></canvas><canvas id="glow" aria-hidden="true"></canvas><div id="grid" role="group"></div></div></div>
+    <div class="stat"><span id="line"></span><span id="ptext"></span><button id="plan" hidden></button><div class="track"><i id="pfill"></i></div></div>
+    <div class="duo"><button class="cta ghost act" id="all"></button><button class="cta act" id="today"></button></div>
+    <nav class="tools" id="tools" aria-label="달력 도구"></nav>
+  </section>
+
+  <section class="screen exp" id="s-save" hidden>
+    <header class="top"><button class="txt" data-go="calendar">달력으로</button><span class="when" data-when></span></header>
+    <div class="chips tabs2" id="kinds" role="tablist"></div>
+    <div class="fit" id="prevfit"><div id="phone"><canvas id="pv" role="img" aria-label="저장할 이미지 미리보기"></canvas><div id="over" aria-hidden="true"></div></div></div>
+    <div class="opts" id="opts"></div>
+    <div class="dock"><button class="cta" id="save">이미지 만들기</button></div>
+  </section>
+
+  <div id="studio" class="sheet" hidden role="dialog" aria-label="전체 꾸미기"><div class="in"></div></div>
+
+  <div id="edit" hidden role="dialog" aria-modal="true" aria-label="퍼즐 조각 꾸미기">
+    <canvas id="veil" aria-hidden="true"></canvas><div id="veil2"></div>
+    <header class="top"><button class="txt" id="e-undo" disabled>되돌리기</button><span class="dt"><span class="when" id="e-date"></span><small id="e-plan"></small></span></header>
+    <div id="stage"><canvas id="caustic" aria-hidden="true"></canvas><div id="piece"><canvas class="front"></canvas><canvas class="shine"></canvas><canvas class="rear"></canvas></div><div id="selbox" hidden></div></div>
+    <div id="sheet" class="sheet"><div class="tabs" id="tabs" role="tablist"></div><div id="panel"></div><div class="dock two"><button class="cta ghost fit0" id="e-lock"></button><button class="cta" id="e-done">달력에 끼우기</button></div></div>
+  </div>
+
+  <div id="modal" hidden><div class="shade" data-close></div><div class="box sheet on" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+  <div id="busy" hidden role="status"><i></i><span></span></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="file" accept="image/*" multiple hidden>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
