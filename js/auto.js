@@ -43,7 +43,7 @@ export function autofill(cal, lib = [], o = {}) {
     Whatever was placed automatically (colours, surfaces, backdrops, objects) is dressed again, so nothing of the old palette is left behind. */
 export function retheme(cal, theme) {
   const old = cal.theme; cal.theme = theme; const all = Object.values(cal.pieces), base = all.every(p => p.mode === 'base'); for (const p of all) if (p.lock) { p.th ||= old; if (p.th === theme) delete p.th; }
-  const held = all.filter(p => !p.lock && p.photo && !isBg(p.photo.id)); held.forEach(p => { p.lock = true; delete p.th; delete p.wave; p.color = null; p.charms = []; p.pattern = 'none'; p.tex = p.photo.style === 'card' ? 'haze2' : 'clear'; }); autofill(cal, [], { base }); held.forEach(p => { p.lock = false; }); return cal;
+  const held = all.filter(p => !p.lock && p.photo && !isBg(p.photo.id)); held.forEach(p => { p.lock = true; delete p.photo.base; delete p.th; delete p.wave; p.color = null; p.charms = []; p.pattern = 'none'; p.tex = p.photo.style === 'card' ? 'haze2' : 'clear'; }); autofill(cal, [], { base }); held.forEach(p => { p.lock = false; }); return cal;
 }
 export function sample() {
   const c = newCal(2027, 1, 'ice', 'sample'); c.seed = 11; const S = { 3: ['sea', .62, .50, 1.1], 7: ['tulip', .5, .46, 1], 12: ['moonrise', .56, .42, 1.2], 16: ['plane', .5, .45, 1], 19: ['city', .5, .62, 1, 'card'], 22: ['sunset', .5, .5, 1], 29: ['bokeh', .55, .6, 1.1] };

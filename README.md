@@ -1,4 +1,4 @@
-# ODD PUZZLE, Pieces of 2027 (V4)
+# ODD PUZZLE, Pieces of 2027 (V4.1)
 
 빌드 과정이 없는 정적 웹 앱입니다. 이 폴더를 그대로 올리면 동작합니다.
 
